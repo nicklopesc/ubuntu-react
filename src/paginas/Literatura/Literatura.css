@@ -1,0 +1,322 @@
+/* ---------- Estante ---------- */
+.estante__titulo {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--e-6);
+}
+
+/* Livro em destaque: cartão noturno, como a página de detalhe de um app de histórias */
+.livro-aberto {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--e-7);
+  align-items: center;
+  padding: clamp(var(--e-5), 4.5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background:
+    radial-gradient(circle at 25% 40%, rgba(169, 156, 244, 0.4), transparent 60%),
+    var(--noite);
+  color: var(--creme);
+  scroll-margin-top: var(--e-6);
+  overflow: hidden;
+}
+
+.livro-aberto__capa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--e-5);
+}
+
+.livro-aberto__sol {
+  position: absolute;
+  inset: 2%;
+  background: var(--estampa-cera) 0 0 / 80px 80px, var(--livro);
+  opacity: 0.95;
+  animation: livro-respirar 9s ease-in-out infinite;
+}
+
+.livro-aberto__capa img {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 23 / 30;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 0 0 6px var(--creme), 0 28px 40px -16px rgba(0, 0, 0, 0.6);
+  animation: livro-chegar 420ms cubic-bezier(0.3, 0.7, 0.4, 1.3);
+}
+
+@keyframes livro-chegar {
+  from { transform: translateY(24px); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes livro-respirar {
+  0%, 100% { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; }
+  50% { border-radius: 45% 55% 44% 56% / 55% 45% 56% 44%; }
+}
+
+.livro-aberto__texto {
+  display: grid;
+  gap: var(--e-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.livro-aberto__fonte {
+  padding: 4px 12px;
+  border-radius: var(--raio-pilula);
+  background: rgba(255, 241, 199, 0.12);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.livro-aberto__nome {
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--creme);
+}
+
+.livro-aberto__resumo {
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  max-width: 48ch;
+  color: rgba(255, 241, 199, 0.9);
+}
+
+/* créditos em fichas, como as métricas de um app */
+.creditos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.creditos div {
+  display: grid;
+  gap: 0;
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--raio-sm);
+  background: var(--noite-2);
+}
+
+.creditos dt {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--livro);
+}
+
+.creditos dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.livro-aberto__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+  margin-top: var(--e-2);
+}
+
+.livro-aberto__peso {
+  font-size: var(--fs-sm);
+  color: rgba(255, 241, 199, 0.75);
+}
+
+.livro-aberto :focus-visible {
+  outline-color: var(--creme-forte);
+}
+
+/* ---------- Prateleira: cartões de livro ---------- */
+.prateleira {
+  margin-top: var(--e-7);
+}
+
+.prateleira__dica {
+  font-family: var(--f-titulo);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  margin-bottom: var(--e-4);
+}
+
+.prateleira ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--e-4);
+}
+
+.prateleira__livro {
+  display: grid;
+  gap: var(--e-2);
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: var(--e-2) var(--e-2) var(--e-3);
+  border: 0;
+  border-radius: var(--raio-md);
+  background: var(--papel);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -18px rgba(31, 27, 69, 0.7);
+  transition: transform var(--transicao), background var(--transicao);
+}
+
+.prateleira__livro img {
+  width: 100%;
+  aspect-ratio: 23 / 30;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.prateleira__nome {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  line-height: 1.15;
+  padding-inline: 4px;
+}
+
+.prateleira__livro:hover {
+  transform: translateY(-6px);
+}
+
+.prateleira__livro[aria-pressed="true"] {
+  background: var(--noite);
+  color: var(--creme);
+  transform: translateY(-8px);
+}
+
+.prateleira__livro[aria-pressed="true"] img {
+  box-shadow: 0 0 0 3px var(--musica);
+}
+
+.prateleira__livro:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--raio-md);
+}
+
+/* ---------- Dia do Conto ---------- */
+.conto__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--e-7);
+  align-items: start;
+  padding: clamp(var(--e-5), 4.5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background: var(--livro-claro);
+}
+
+.conto .container {
+  max-width: calc(var(--largura) + 2 * var(--respiro));
+}
+
+.conto__texto {
+  display: grid;
+  gap: var(--e-4);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  position: sticky;
+  top: var(--e-6);
+}
+
+.conto__texto .olho {
+  background: var(--papel);
+}
+
+.conto__texto h2 {
+  font-size: var(--fs-xl);
+}
+
+.conto__passos {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  display: grid;
+  gap: var(--e-3);
+  font-size: var(--fs-base);
+}
+
+.conto__passos li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.conto__passos li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  background: var(--livro);
+  font-family: var(--f-titulo);
+  font-weight: 800;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .livro-aberto {
+    grid-template-columns: 1fr;
+    gap: var(--e-5);
+  }
+
+  .livro-aberto__capa img {
+    width: min(70%, 260px);
+  }
+
+  .conto__grade {
+    grid-template-columns: 1fr;
+    gap: var(--e-6);
+  }
+
+  .conto__texto {
+    position: static;
+  }
+
+  /* prateleira vira uma faixa que desliza para o lado */
+  .prateleira {
+    margin-inline: calc(-1 * var(--respiro));
+  }
+
+  .prateleira__dica {
+    padding-inline: var(--respiro);
+  }
+
+  .prateleira ul {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--respiro);
+    padding: var(--e-3) var(--respiro) var(--e-4);
+    scrollbar-width: thin;
+  }
+
+  .prateleira li {
+    flex: 0 0 140px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .livro-aberto {
+    border-radius: var(--raio-lg);
+  }
+
+  .livro-aberto__acoes {
+    width: 100%;
+  }
+
+  .livro-aberto__acoes .botao {
+    flex: 1 1 100%;
+  }
+
+  .conto__grade {
+    border-radius: var(--raio-lg);
+    padding: var(--e-5) var(--e-4);
+  }
+}

@@ -1,0 +1,125 @@
+.rodape {
+  position: relative;
+  background: var(--noite);
+  color: var(--creme);
+  overflow: hidden;
+}
+
+/* estampa de barro ao fundo, bem sutil */
+.rodape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--estampa-barro-clara) 0 0 / 60px 64px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.rodape__grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: var(--e-7);
+  padding-block: var(--e-8) var(--e-7);
+}
+
+.rodape__marca {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+  max-width: 38ch;
+}
+
+.rodape__lema {
+  font-family: var(--f-titulo);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--creme-forte);
+}
+
+.rodape__titulo {
+  font-family: var(--f-texto);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--e-4);
+  color: rgba(255, 241, 199, 0.75);
+}
+
+.rodape__col ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--e-2);
+}
+
+.rodape__col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--musica);
+}
+
+.rodape__col a:hover {
+  color: var(--creme-forte);
+}
+
+.rodape :focus-visible {
+  outline-color: var(--creme-forte);
+}
+
+.rodape__base {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-block: var(--e-5);
+  border-top: 2px dashed rgba(255, 241, 199, 0.25);
+  font-size: var(--fs-sm);
+}
+
+.rodape__base p:first-child {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .rodape__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rodape__marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  /* espaço para a barra de abas flutuante */
+  .rodape {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .rodape__grade {
+    grid-template-columns: 1fr;
+    gap: var(--e-6);
+  }
+}
+
+.rodape__simbolo {
+  font-size: var(--fs-sm);
+  opacity: 0.85;
+}
+
+.rodape__simbolo strong {
+  color: var(--creme-forte);
+}
+
+.rodape__marca .logo {
+  color: var(--creme-forte);
+}

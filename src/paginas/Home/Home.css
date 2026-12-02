@@ -1,0 +1,706 @@
+/* ================= Abertura: "capa de livro de histórias" ================= */
+.home-abertura {
+  padding-top: var(--e-3);
+}
+
+.home-abertura__cartao {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-6);
+  padding: clamp(var(--e-6), 5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background:
+    radial-gradient(circle at 78% 45%, rgba(169, 156, 244, 0.35), transparent 55%),
+    var(--noite);
+  color: var(--creme);
+  overflow: hidden;
+}
+
+/* estampa de barro nas bordas do cartão */
+.home-abertura__cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--estampa-barro-clara) 0 0 / 60px 64px;
+  opacity: 0.08;
+  -webkit-mask-image: radial-gradient(ellipse at 40% 50%, transparent 45%, #000 85%);
+  mask-image: radial-gradient(ellipse at 40% 50%, transparent 45%, #000 85%);
+}
+
+.home-abertura__texto {
+  display: grid;
+  gap: var(--e-5);
+  min-width: 0;
+}
+
+.home-abertura__olho {
+  background: rgba(255, 241, 199, 0.12);
+  color: var(--creme);
+}
+
+.home-abertura h1 {
+  font-size: clamp(2.75rem, 1.5rem + 4.2vw, 4.75rem);
+  line-height: 1;
+  color: var(--creme);
+}
+
+.destaque-nos {
+  position: relative;
+  z-index: 0;
+  color: var(--musica);
+  white-space: nowrap;
+}
+
+/* círculo "desenhado à mão" em volta do "nós" */
+.destaque-nos::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.16em;
+  right: -0.16em;
+  top: 0.02em;
+  bottom: -0.06em;
+  border: 0.06em solid var(--roda);
+  border-radius: 55% 45% 50% 50% / 60% 50% 50% 40%;
+  transform: rotate(-5deg);
+}
+
+.home-abertura .texto-intro {
+  color: rgba(255, 241, 199, 0.9);
+}
+
+.home-abertura__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+  margin-top: var(--e-2);
+}
+
+.home-abertura__nota {
+  max-width: 48ch;
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--raio-sm);
+  background: rgba(255, 241, 199, 0.08);
+  font-size: var(--fs-sm);
+  color: rgba(255, 241, 199, 0.85);
+}
+
+.home-abertura__nota strong {
+  color: var(--musica);
+}
+
+.home-abertura :focus-visible {
+  outline-color: var(--creme-forte);
+}
+
+.home-abertura__arte {
+  min-width: 0;
+}
+
+/* ================= Painel do dia ================= */
+.painel__ola {
+  font-size: var(--fs-md);
+  color: var(--tinta-suave);
+  margin-bottom: var(--e-1);
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin-block: var(--e-5) var(--e-6);
+}
+
+.atalho {
+  --cor: var(--musica);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 56px;
+  padding: 6px var(--e-5) 6px 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--papel);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -14px rgba(31, 27, 69, 0.6);
+  transition: transform var(--transicao), background var(--transicao);
+}
+
+.atalho--livro { --cor: var(--livro); }
+.atalho--roda { --cor: var(--roda); }
+
+.atalho__icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+
+.atalho:hover {
+  transform: translateY(-3px);
+}
+
+.livro-do-dia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-6);
+  padding: clamp(var(--e-5), 4vw, var(--e-7));
+  border-radius: var(--raio-lg);
+  background: var(--livro-claro);
+  overflow: hidden;
+}
+
+.livro-do-dia__texto {
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+  max-width: 52ch;
+}
+
+.livro-do-dia__rotulo {
+  font-weight: 700;
+  color: var(--livro-texto);
+}
+
+.livro-do-dia h3 {
+  font-size: var(--fs-xl);
+}
+
+.livro-do-dia__texto .botao {
+  margin-top: var(--e-3);
+}
+
+.livro-do-dia__arte {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.livro-do-dia__bolha {
+  position: absolute;
+  inset: 0;
+  background: var(--estampa-cera) 0 0 / 64px 64px, var(--livro);
+  opacity: 0.9;
+}
+
+.livro-do-dia__arte img {
+  position: relative;
+  width: 56%;
+  aspect-ratio: 23 / 30;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 0 0 5px var(--papel), var(--sombra-capa);
+  /* sem girar: capa girada + reduzida embaralha em algumas placas de vídeo */
+}
+
+/* ================= Três caminhos ================= */
+.cabeca-secao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-6);
+}
+
+.caminhos {
+  padding-top: 0;
+}
+
+.caminhos__grade {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-5);
+}
+
+.caminho {
+  --cor: var(--musica);
+  --cor-texto: var(--musica-texto);
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: var(--e-2);
+  height: 100%;
+  min-height: 420px;
+  padding: var(--e-6) var(--e-6) 0;
+  border-radius: var(--raio-lg);
+  background: var(--cor);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.caminho--livro { --cor: var(--livro); }
+.caminho--roda { --cor: var(--roda); }
+
+.caminho__convite {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.caminho__titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.caminho__texto {
+  max-width: 28ch;
+}
+
+.caminho__arte {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: 78%;
+  aspect-ratio: 1.1;
+  margin-bottom: -18%;
+}
+
+.caminho__bolha {
+  position: absolute;
+  inset: 0;
+  background: var(--estampa-cera) 0 0 / 72px 72px, var(--creme);
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.35);
+  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.caminho__icone {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--noite);
+  color: var(--creme-forte);
+  box-shadow: 0 0 0 7px var(--creme);
+  transition: transform var(--transicao);
+}
+
+.caminho__ir {
+  position: absolute;
+  top: var(--e-5);
+  right: var(--e-5);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--papel);
+  transition: transform var(--transicao);
+}
+
+.caminho:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-suave);
+}
+
+.caminho:hover .caminho__bolha {
+  transform: rotate(25deg);
+}
+
+.caminho:hover .caminho__icone {
+  transform: translate(-50%, -50%) rotate(-10deg) scale(1.06);
+}
+
+.caminho:hover .caminho__ir {
+  transform: rotate(-45deg);
+}
+
+.caminho:focus-visible {
+  outline-offset: 5px;
+  border-radius: var(--raio-lg);
+}
+
+/* ================= Quem somos ================= */
+.quem-somos {
+  padding-top: 0;
+}
+
+.quem-somos__cartao {
+  border-radius: var(--raio-lg);
+  background: var(--papel);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+}
+
+.quem-somos__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--e-7);
+  padding: clamp(var(--e-6), 5vw, var(--e-8));
+}
+
+.quem-somos .olho {
+  background: var(--livro-claro);
+}
+
+.quem-somos__frase {
+  margin-top: var(--e-4);
+  font-size: var(--fs-xl);
+  line-height: 1.02;
+}
+
+.quem-somos__texto {
+  display: grid;
+  gap: var(--e-5);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+}
+
+.quem-somos__pilares {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.pilar {
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--raio-pilula);
+  background: var(--musica-claro);
+}
+
+.pilar--livro { background: var(--livro-claro); }
+.pilar--roda { background: var(--roda-claro); }
+
+/* ================= Na estante ================= */
+.destaques {
+  padding-top: 0;
+}
+
+.destaques__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--e-5);
+  align-items: stretch;
+}
+
+.cartoes-livro {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-4);
+}
+
+.cartao-livro {
+  display: grid;
+  gap: var(--e-2);
+  align-content: start;
+  height: 100%;
+  padding: var(--e-3) var(--e-3) var(--e-4);
+  border-radius: var(--raio-md);
+  background: var(--papel);
+  text-decoration: none;
+  box-shadow: 0 10px 24px -18px rgba(31, 27, 69, 0.7);
+  transition: transform var(--transicao);
+}
+
+.cartao-livro img {
+  width: 100%;
+  aspect-ratio: 23 / 30;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.cartao-livro__titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-base);
+  line-height: 1.1;
+  margin-top: var(--e-2);
+}
+
+.cartao-livro__autor {
+  font-size: var(--fs-sm);
+  color: var(--tinta-suave);
+}
+
+.cartao-livro:hover {
+  transform: translateY(-6px);
+}
+
+.cantiga-da-vez {
+  display: grid;
+  align-content: start;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  border-radius: var(--raio-lg);
+  background: var(--noite);
+  color: var(--creme);
+  overflow: hidden;
+}
+
+.cantiga-da-vez__rotulo {
+  justify-self: start;
+  padding: 4px 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--musica);
+  color: var(--noite);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.cantiga-da-vez__video {
+  border-radius: var(--raio-md);
+  overflow: hidden;
+  background: #000;
+}
+
+.cantiga-da-vez__video video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cantiga-da-vez h3 {
+  font-size: var(--fs-md);
+}
+
+.cantiga-da-vez h3 span {
+  font-family: var(--f-texto);
+  font-weight: 400;
+  font-size: var(--fs-base);
+}
+
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--toque);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--livro);
+}
+
+.link-seta--claro {
+  color: var(--creme);
+  text-decoration-color: var(--musica);
+}
+
+.link-seta--claro:focus-visible {
+  outline-color: var(--creme-forte);
+}
+
+/* ================= Chamada comunidade ================= */
+.chamada {
+  padding-top: 0;
+}
+
+.chamada__cartao {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--e-7);
+  padding: clamp(var(--e-6), 5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background: var(--roda);
+  overflow: hidden;
+}
+
+.chamada__arte {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+}
+
+.chamada__estampa {
+  position: absolute;
+  inset: -6%;
+  background: var(--estampa-cera) 0 0 / 80px 80px;
+  opacity: 0.55;
+  transform: rotate(-12deg);
+}
+
+.chamada__foto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  box-shadow: 0 0 0 10px var(--creme);
+}
+
+.chamada__texto {
+  display: grid;
+  gap: var(--e-4);
+  justify-items: start;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  max-width: 50ch;
+}
+
+.chamada h2 {
+  font-size: var(--fs-xl);
+}
+
+/* ================= Tablet ================= */
+@media (max-width: 1000px) {
+  .home-abertura__cartao {
+    grid-template-columns: 1fr;
+    gap: var(--e-7);
+  }
+
+  .home-abertura__arte {
+    max-width: 500px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .caminhos__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .caminho {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    grid-template-rows: auto auto 1fr;
+    padding-bottom: var(--e-6);
+  }
+
+  .caminho__convite,
+  .caminho__titulo,
+  .caminho__texto {
+    grid-column: 1;
+  }
+
+  .caminho__arte {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    width: 100%;
+    margin: 0;
+    align-self: center;
+  }
+
+  .caminho__icone {
+    top: 50%;
+    width: 80px;
+    height: 80px;
+  }
+
+  .caminho__ir {
+    display: none;
+  }
+
+  .quem-somos__grade,
+  .destaques__grade {
+    grid-template-columns: 1fr;
+    gap: var(--e-6);
+  }
+}
+
+/* ================= Celular ================= */
+@media (max-width: 600px) {
+  .home-abertura__cartao {
+    border-radius: var(--raio-lg);
+    padding: var(--e-6) var(--e-5);
+  }
+
+  .home-abertura__acoes .botao {
+    width: 100%;
+  }
+
+  .atalhos {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--respiro));
+    padding: var(--e-1) var(--respiro) var(--e-3);
+    scrollbar-width: none;
+  }
+
+  .atalho {
+    flex: none;
+  }
+
+  .livro-do-dia {
+    grid-template-columns: 1fr;
+  }
+
+  .livro-do-dia__arte {
+    grid-row: 1;
+    width: 200px;
+  }
+
+  .livro-do-dia__texto .botao {
+    width: 100%;
+  }
+
+  .caminho {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    padding: var(--e-5);
+    border-radius: var(--raio-md);
+  }
+
+  .caminho__icone {
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 0 0 5px var(--creme);
+  }
+
+  .caminho__icone svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .caminho__bolha {
+    background-size: 44px 44px, auto;
+  }
+
+  .cartoes-livro {
+    gap: var(--e-3);
+  }
+
+  .cartao-livro {
+    padding: var(--e-2) var(--e-2) var(--e-3);
+    border-radius: var(--raio-sm);
+  }
+
+  .cartao-livro img {
+    border-radius: 10px;
+  }
+
+  .cartao-livro__titulo {
+    font-size: var(--fs-xs);
+  }
+
+  .cartao-livro__autor {
+    display: none;
+  }
+
+  .chamada__cartao {
+    grid-template-columns: 1fr;
+    gap: var(--e-6);
+    border-radius: var(--raio-lg);
+    padding: var(--e-6) var(--e-5);
+  }
+
+  .chamada__arte {
+    width: 220px;
+  }
+
+  .chamada__texto .botao {
+    width: 100%;
+  }
+}

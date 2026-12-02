@@ -1,0 +1,123 @@
+/* Roda de capas em volta de uma criança, pensada para fundo noturno */
+.roda {
+  --d: 540px;
+  --raio: calc(var(--d) * 0.4);
+  --capa: calc(var(--d) * 0.17);
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+@supports (width: 1cqi) {
+  .roda {
+    --d: 100cqi;
+  }
+}
+
+/* disco estampado atrás de tudo */
+.roda::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: var(--estampa-barro-clara) center / 48px 51px;
+  opacity: 0.14;
+}
+
+.roda__trilha {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 241, 199, 0.45);
+}
+
+.roda__centro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  box-shadow: 0 0 0 10px var(--musica), 0 0 0 20px var(--noite-2);
+  animation: roda-respirar 8s ease-in-out infinite;
+}
+
+.roda__capas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roda__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--capa);
+  transform: translate(-50%, -50%);
+}
+
+.roda__capa {
+  display: block;
+  border-radius: 14px;
+}
+
+.roda__capa img {
+  width: 100%;
+  aspect-ratio: 23 / 30;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px var(--creme), 0 18px 28px -8px rgba(0, 0, 0, 0.55);
+  transition: transform var(--transicao);
+}
+
+.roda__capa:hover img,
+.roda__capa:focus-visible img {
+  transform: scale(1.1);
+}
+
+.roda__capa:focus-visible {
+  outline-color: var(--creme-forte);
+  outline-offset: 8px;
+}
+
+.roda__selo {
+  position: absolute;
+  left: 61%;
+  top: 76%;
+  display: grid;
+  place-items: center;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--roda);
+  color: var(--noite);
+  box-shadow: 0 0 0 4px var(--creme);
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: clamp(0.8rem, calc(var(--d) * 0.03), 1.05rem);
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-10deg);
+}
+
+@media (max-width: 480px) {
+  .roda__selo {
+    display: none;
+  }
+
+  .roda__centro {
+    box-shadow: 0 0 0 6px var(--musica), 0 0 0 12px var(--noite-2);
+  }
+}
+
+
+
+@keyframes roda-respirar {
+  0%, 100% { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; }
+  50% { border-radius: 46% 54% 44% 56% / 55% 45% 55% 45%; }
+}

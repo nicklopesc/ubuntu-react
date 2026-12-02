@@ -1,0 +1,120 @@
+.abertura {
+  padding-top: var(--e-3);
+}
+
+.abertura__cartao {
+  --ab-fundo: var(--musica);
+  --ab-bolha: var(--creme);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-6);
+  padding: clamp(var(--e-6), 5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background: var(--ab-fundo);
+  color: var(--noite);
+  overflow: hidden;
+}
+
+.abertura--livro { --ab-fundo: var(--livro); }
+.abertura--roda { --ab-fundo: var(--roda); }
+
+.abertura__texto {
+  display: grid;
+  gap: var(--e-4);
+  min-width: 0;
+}
+
+.abertura h1 {
+  font-size: var(--fs-xxl);
+  line-height: 0.98;
+}
+
+.abertura__intro {
+  display: grid;
+  gap: var(--e-4);
+  justify-items: start;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  max-width: 50ch;
+}
+
+.abertura__arte {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+
+.abertura__bolha {
+  position: absolute;
+  inset: 0;
+  background: var(--estampa-cera) 0 0 / 72px 72px, var(--creme);
+  box-shadow: inset 0 0 0 10px var(--ab-fundo), inset 0 0 0 14px var(--noite);
+  animation: abertura-respirar 7s ease-in-out infinite;
+}
+
+.abertura__medalhao {
+  position: absolute;
+  inset: 27%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--noite);
+  color: var(--creme-forte);
+  box-shadow: 0 0 0 8px var(--creme), 0 18px 30px -10px rgba(31, 27, 69, 0.6);
+  animation: abertura-balanco 5s ease-in-out infinite;
+}
+
+.abertura__medalhao svg {
+  width: 52%;
+  height: auto;
+}
+
+.abertura__confete {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--noite);
+}
+
+.abertura__confete--1 { width: 18px; height: 18px; top: -4%; right: 8%; }
+.abertura__confete--2 { width: 12px; height: 12px; bottom: 4%; left: -6%; background: var(--creme); }
+.abertura__confete--3 { width: 26px; height: 26px; bottom: -2%; right: 14%; background: var(--papel); box-shadow: inset 0 0 0 6px var(--noite); }
+
+@keyframes abertura-balanco {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes abertura-respirar {
+  0%, 100% { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; }
+  50% { border-radius: 44% 56% 46% 54% / 56% 44% 58% 42%; }
+}
+
+@media (max-width: 760px) {
+  .abertura__cartao {
+    grid-template-columns: 1fr;
+    gap: var(--e-4);
+    border-radius: var(--raio-lg);
+    padding: var(--e-6) var(--e-5);
+  }
+
+  .abertura__arte {
+    grid-row: 1;
+    justify-self: start;
+    width: 120px;
+  }
+
+  .abertura__bolha {
+    box-shadow: inset 0 0 0 6px var(--ab-fundo), inset 0 0 0 9px var(--noite);
+    background-size: 40px 40px, auto;
+  }
+
+  .abertura__medalhao {
+    box-shadow: 0 0 0 5px var(--creme);
+  }
+
+  .abertura__confete {
+    display: none;
+  }
+}

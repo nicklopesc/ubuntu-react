@@ -1,0 +1,169 @@
+.cabecalho {
+  position: relative;
+  z-index: 20;
+  background: var(--fundo);
+}
+
+.cabecalho__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-5);
+  min-height: 88px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  text-decoration: none;
+  min-height: var(--toque);
+}
+
+.marca svg {
+  color: var(--noite);
+  transition: transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
+}
+
+.marca:hover svg {
+  transform: scale(1.12);
+}
+
+.marca__nome {
+  display: grid;
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.marca__pre {
+  font-family: var(--f-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+/* Navegação em "trilho" de pílulas, como abas de app */
+.nav-topo ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+  background: var(--papel);
+  border-radius: var(--raio-pilula);
+  box-shadow: var(--sombra-suave);
+}
+
+.nav-topo__link {
+  --cor-area: var(--noite);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--toque);
+  padding: var(--e-2) var(--e-5);
+  border-radius: var(--raio-pilula);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: background var(--transicao), color var(--transicao);
+}
+
+.nav-topo__link::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-area);
+}
+
+.nav-topo__link--musica { --cor-area: var(--musica); }
+.nav-topo__link--livro { --cor-area: var(--livro); }
+.nav-topo__link--roda { --cor-area: var(--roda); }
+.nav-topo__link--inicio::before { display: none; }
+
+.nav-topo__link:hover {
+  background: var(--livro-claro);
+}
+
+.nav-topo__link.ativo {
+  background: var(--noite);
+  color: var(--creme);
+}
+
+/* Barra de abas: só no celular, flutuando como em app */
+.abas {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .cabecalho__linha {
+    min-height: 72px;
+  }
+
+  .nav-topo {
+    display: none;
+  }
+
+  .abas {
+    display: block;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    background: var(--noite);
+    border-radius: 28px;
+    box-shadow: 0 14px 30px -8px rgba(31, 27, 69, 0.55);
+  }
+
+  .abas ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+  }
+
+  .abas__link {
+    --cor-area: var(--creme);
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 60px;
+    padding: 6px 0;
+    border-radius: 22px;
+    color: var(--creme);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background var(--transicao), color var(--transicao);
+  }
+
+  .abas__link--musica { --cor-area: var(--musica); }
+  .abas__link--livro { --cor-area: var(--livro); }
+  .abas__link--roda { --cor-area: var(--roda); }
+  .abas__link--inicio { --cor-area: var(--creme-forte); }
+
+  .abas__icone {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 28px;
+  }
+
+  .abas__link.ativo {
+    background: var(--cor-area);
+    color: var(--noite);
+  }
+
+  .abas__link:focus-visible {
+    outline-color: var(--creme-forte);
+    outline-offset: -3px;
+  }
+}

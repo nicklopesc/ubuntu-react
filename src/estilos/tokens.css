@@ -1,0 +1,81 @@
+/*
+  Design system "Roda Estampada" — Ubuntu Cultural Blackzinho
+  Conceito: "eu sou porque nós somos". A roda continua sendo a forma-mãe,
+  agora vestida com estampas próprias inspiradas em tecidos africanos
+  (bogolan, wax print, kente) e com a linguagem de um app de histórias:
+  seções noturnas de "hora do conto", cartões pastel bem arredondados,
+  formas orgânicas e botões que parecem de apertar.
+*/
+:root {
+  /* Base */
+  --noite: #1f1b45;          /* fundo das seções "livro de histórias" e texto principal */
+  --noite-2: #2d2866;        /* cartões sobre a noite */
+  --tinta: #1f1b45;          /* texto sobre fundos claros */
+  --tinta-suave: #4d4878;    /* texto secundário (7:1 sobre o fundo) */
+  --fundo: #f7f4ff;          /* fundo da página, lavanda bem clara */
+  --papel: #ffffff;
+  --creme: #fff1c7;          /* texto e botões sobre a noite */
+  --creme-forte: #ffe08a;
+
+  /* Uma cor por área (fundo) + variante segura para texto em fundo claro */
+  --musica: #f5b83d;         /* mostarda — Musical */
+  --musica-claro: #fff0c9;
+  --musica-texto: #8a5a00;
+  --livro: #a99cf4;          /* lavanda — Literatura */
+  --livro-claro: #ece8ff;
+  --livro-texto: #5443c2;
+  --roda: #f2836b;           /* coral — Comunidade */
+  --roda-claro: #ffe3da;
+  --roda-texto: #b0402a;
+  --verde: #2e9e74;          /* apoio em estampas e ícones */
+  --verde-claro: #d6f2e6;
+
+  /* Estados */
+  --erro: #b3263e;
+  --erro-claro: #fde6ea;
+  --sucesso: #17805a;
+  --sucesso-claro: #dcf3e8;
+  --foco: #3d5afe;
+
+  /* Tipografia */
+  --f-titulo: "Shantell Sans", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  --f-texto: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+
+  --fs-xs: 0.875rem;
+  --fs-sm: 1rem;
+  --fs-base: 1.125rem;
+  --fs-md: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-lg: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-xl: clamp(2.125rem, 1.5rem + 2.8vw, 3.5rem);
+  --fs-xxl: clamp(2.75rem, 1.6rem + 5vw, 5.25rem);
+
+  /* Espaçamento */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+  --e-9: 6.5rem;
+
+  /* Grid */
+  --largura: 1200px;
+  --largura-texto: 62ch;
+  --respiro: clamp(16px, 4.5vw, 48px);
+
+  /* Raios: tudo é macio, como as referências de app infantil */
+  --raio-sm: 14px;
+  --raio-md: 24px;
+  --raio-lg: 36px;
+  --raio-xl: 48px;
+  --raio-pilula: 999px;
+
+  /* Sombras macias e "de apertar" */
+  --sombra-suave: 0 18px 40px -18px rgba(31, 27, 69, 0.35);
+  --sombra-capa: 0 16px 30px -10px rgba(31, 27, 69, 0.45);
+
+  --toque: 48px;
+  --transicao: 200ms cubic-bezier(0.3, 0.7, 0.4, 1.25);
+}

@@ -1,0 +1,103 @@
+/* Botão em pílula "de apertar": a sombra embaixo afunda ao clicar */
+.botao {
+  --bt-fundo: var(--noite);
+  --bt-texto: var(--creme);
+  --bt-base: #0d0b24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  min-height: 58px;
+  padding: var(--e-3) var(--e-6);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--bt-fundo);
+  color: var(--bt-texto);
+  font-family: var(--f-titulo);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--bt-base);
+  transition: transform var(--transicao), box-shadow var(--transicao), filter var(--transicao);
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--bt-base);
+  filter: brightness(1.05);
+}
+
+.botao:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--bt-base);
+}
+
+.botao:focus-visible {
+  outline-offset: 6px;
+  border-radius: var(--raio-pilula);
+}
+
+.botao__icone {
+  flex: none;
+  transition: transform var(--transicao);
+}
+
+.botao:hover .botao__icone {
+  transform: translateX(3px) rotate(-6deg);
+}
+
+.botao--creme {
+  --bt-fundo: var(--creme-forte);
+  --bt-texto: var(--noite);
+  --bt-base: #c99a2a;
+}
+
+.botao--lavanda {
+  --bt-fundo: var(--livro);
+  --bt-texto: var(--noite);
+  --bt-base: #6f5fd1;
+}
+
+.botao--coral {
+  --bt-fundo: var(--roda);
+  --bt-texto: var(--noite);
+  --bt-base: #c35a42;
+}
+
+.botao--mostarda {
+  --bt-fundo: var(--musica);
+  --bt-texto: var(--noite);
+  --bt-base: #c08a1c;
+}
+
+.botao--contorno {
+  --bt-fundo: var(--papel);
+  --bt-texto: var(--noite);
+  --bt-base: rgba(31, 27, 69, 0.25);
+  box-shadow: inset 0 0 0 2px var(--noite), 0 5px 0 var(--bt-base);
+}
+
+.botao--contorno:hover {
+  box-shadow: inset 0 0 0 2px var(--noite), 0 7px 0 var(--bt-base);
+}
+
+/* contorno sobre fundo noturno */
+.botao--vazado {
+  --bt-fundo: transparent;
+  --bt-texto: var(--creme);
+  --bt-base: transparent;
+  box-shadow: inset 0 0 0 2px rgba(255, 241, 199, 0.6);
+}
+
+.botao--vazado:hover {
+  box-shadow: inset 0 0 0 2px var(--creme);
+  background: rgba(255, 241, 199, 0.08);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}

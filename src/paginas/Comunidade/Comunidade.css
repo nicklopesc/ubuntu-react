@@ -1,0 +1,243 @@
+.comunidade__titulo {
+  font-size: var(--fs-xl);
+}
+
+/* ---------- Passos: três cartões pastel ---------- */
+.passos {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-6) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-5);
+}
+
+.passo {
+  --cor: var(--roda-claro);
+  --cor-forte: var(--roda);
+  display: grid;
+  gap: var(--e-2);
+  align-content: start;
+  padding: var(--e-6);
+  border-radius: var(--raio-lg);
+  background: var(--cor);
+  font-size: var(--fs-base);
+}
+
+.passo:nth-child(2) {
+  --cor: var(--musica-claro);
+  --cor-forte: var(--musica);
+}
+
+.passo:nth-child(3) {
+  --cor: var(--livro-claro);
+  --cor-forte: var(--livro);
+}
+
+.passo__numero {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: var(--e-3);
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+  background: var(--estampa-barro-escura) center / 30px 32px, var(--cor-forte);
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 2.25rem;
+  color: var(--noite);
+  text-shadow: 0 0 6px var(--cor-forte), 0 0 2px var(--cor-forte);
+}
+
+.passo__titulo {
+  font-size: var(--fs-lg);
+}
+
+.passo p {
+  max-width: 30ch;
+}
+
+/* ---------- Envio ---------- */
+.envio__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--e-7);
+  align-items: start;
+  padding: clamp(var(--e-5), 4.5vw, var(--e-8));
+  border-radius: var(--raio-xl);
+  background: var(--roda-claro);
+}
+
+.envio {
+  padding-top: 0;
+}
+
+.envio__texto {
+  display: grid;
+  gap: var(--e-5);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  position: sticky;
+  top: var(--e-6);
+}
+
+.envio__checklist {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--e-3);
+  font-size: var(--fs-base);
+}
+
+.envio__checklist li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--e-3);
+  align-items: start;
+}
+
+.envio__checklist svg {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--noite);
+  color: var(--creme-forte);
+}
+
+/* ---------- Mural ---------- */
+.mural__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-6);
+}
+
+.mural__cabeca p {
+  color: var(--tinta-suave);
+}
+
+.mural__grade {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-5);
+  align-items: start;
+}
+
+.mural__item--2 {
+  margin-top: var(--e-7);
+}
+
+/* cada foto dentro de uma moldura estampada */
+.mural__item figure {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-3) var(--e-4);
+  border-radius: var(--raio-lg);
+  background: var(--papel);
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao);
+}
+
+.mural__moldura {
+  padding: 10px;
+  border-radius: var(--raio-md);
+  background: var(--estampa-cera) 0 0 / 56px 56px, var(--roda-claro);
+}
+
+.mural__item--2 .mural__moldura {
+  background: var(--estampa-cera) 0 0 / 56px 56px, var(--musica-claro);
+}
+
+.mural__item--3 .mural__moldura {
+  background: var(--estampa-cera) 0 0 / 56px 56px, var(--livro-claro);
+}
+
+.mural__item figure:hover {
+  transform: translateY(-6px);
+}
+
+/* recorte 4:5 a partir do topo esconde a legenda antiga gravada na foto */
+.mural__item img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+}
+
+.mural__item figcaption {
+  display: grid;
+  padding-inline: var(--e-2);
+  font-size: var(--fs-sm);
+  color: var(--tinta-suave);
+}
+
+.mural__nome {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--tinta);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .envio__grade {
+    grid-template-columns: 1fr;
+    gap: var(--e-6);
+  }
+
+  .envio__texto {
+    position: static;
+  }
+
+  .passos {
+    grid-template-columns: 1fr;
+    gap: var(--e-3);
+  }
+
+  .passo {
+    grid-template-columns: 64px 1fr;
+    column-gap: var(--e-4);
+    padding: var(--e-5);
+    border-radius: var(--raio-md);
+  }
+
+  .passo__numero {
+    grid-row: span 2;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0;
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .envio__grade {
+    border-radius: var(--raio-lg);
+    padding: var(--e-5) var(--e-4);
+  }
+
+  /* mural vira carrossel de cartões */
+  .mural__grade {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--respiro));
+    padding: var(--e-3) var(--respiro) var(--e-5);
+    gap: var(--e-4);
+  }
+
+  .mural__item {
+    flex: 0 0 76%;
+    scroll-snap-align: center;
+  }
+
+  .mural__item--2 {
+    margin-top: 0;
+  }
+}

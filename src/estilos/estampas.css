@@ -1,0 +1,61 @@
+/*
+  Estampas do Ubuntu — desenhos próprios do projeto, inspirados na
+  linguagem gráfica de tecidos africanos, sem reproduzir símbolos
+  tradicionais com significado específico:
+
+  - "barro"  : marcas de pontos, zigue-zagues e cruzes, como no tecido de lama (bogolan)
+  - "cera"   : círculos concêntricos e meias-luas, como nos tecidos wax print
+  - "faixa"  : blocos coloridos em tira, como na tecelagem em faixas (kente)
+  - "grao"   : textura de papel/tecido por cima das cores chapadas
+*/
+:root {
+  --estampa-barro-clara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='64' viewBox='0 0 60 64' fill='none' stroke='%23fff1c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 4h60M0 60h60'/%3E%3Cpath d='M0 26l5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6'/%3E%3Cpath d='M10 37v10M5 42h10M40 37v10M35 42h10'/%3E%3Cpath d='M22 42h6M52 42h6'/%3E%3Cg fill='%23fff1c7' stroke='none'%3E%3Ccircle cx='5' cy='13' r='1.8'/%3E%3Ccircle cx='15' cy='13' r='1.8'/%3E%3Ccircle cx='25' cy='13' r='1.8'/%3E%3Ccircle cx='35' cy='13' r='1.8'/%3E%3Ccircle cx='45' cy='13' r='1.8'/%3E%3Ccircle cx='55' cy='13' r='1.8'/%3E%3Ccircle cx='10' cy='53' r='1.8'/%3E%3Ccircle cx='30' cy='53' r='1.8'/%3E%3Ccircle cx='50' cy='53' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+
+  --estampa-barro-escura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='64' viewBox='0 0 60 64' fill='none' stroke='%231f1b45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 4h60M0 60h60'/%3E%3Cpath d='M0 26l5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6'/%3E%3Cpath d='M10 37v10M5 42h10M40 37v10M35 42h10'/%3E%3Cpath d='M22 42h6M52 42h6'/%3E%3Cg fill='%231f1b45' stroke='none'%3E%3Ccircle cx='5' cy='13' r='1.8'/%3E%3Ccircle cx='15' cy='13' r='1.8'/%3E%3Ccircle cx='25' cy='13' r='1.8'/%3E%3Ccircle cx='35' cy='13' r='1.8'/%3E%3Ccircle cx='45' cy='13' r='1.8'/%3E%3Ccircle cx='55' cy='13' r='1.8'/%3E%3Ccircle cx='10' cy='53' r='1.8'/%3E%3Ccircle cx='30' cy='53' r='1.8'/%3E%3Ccircle cx='50' cy='53' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+
+  --estampa-cera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Ccircle cx='24' cy='24' r='19' fill='%23f5b83d'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f2836b'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%231f1b45'/%3E%3Ccircle cx='72' cy='72' r='19' fill='%23a99cf4'/%3E%3Ccircle cx='72' cy='72' r='12' fill='%23fff1c7'/%3E%3Ccircle cx='72' cy='72' r='5' fill='%232e9e74'/%3E%3Cpath d='M53 30a19 19 0 0 1 38 0z' fill='%232e9e74'/%3E%3Cpath d='M60 30a12 12 0 0 1 24 0z' fill='%23fff1c7'/%3E%3Cpath d='M5 66a19 19 0 0 0 38 0z' fill='%23f2836b'/%3E%3Cpath d='M12 66a12 12 0 0 0 24 0z' fill='%23f5b83d'/%3E%3C/svg%3E");
+
+  --estampa-faixa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Crect width='120' height='28' fill='%231f1b45'/%3E%3Crect x='3' y='4' width='26' height='20' fill='%23f5b83d'/%3E%3Crect x='33' y='4' width='22' height='20' fill='%232e9e74'/%3E%3Crect x='59' y='4' width='26' height='20' fill='%23f2836b'/%3E%3Crect x='89' y='4' width='28' height='20' fill='%23a99cf4'/%3E%3Cg fill='%231f1b45'%3E%3Crect x='8' y='8' width='5' height='5'/%3E%3Crect x='19' y='15' width='5' height='5'/%3E%3Crect x='64' y='8' width='5' height='5'/%3E%3Crect x='75' y='15' width='5' height='5'/%3E%3C/g%3E%3Cg fill='%23fff1c7'%3E%3Crect x='37' y='12' width='14' height='4'/%3E%3Crect x='93' y='12' width='20' height='4'/%3E%3C/g%3E%3C/svg%3E");
+
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* mesma textura em branco, para fundos escuros (evita usar filter, que pesa na placa de vídeo) */
+  --grao-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Textura de grão: aplica sobre qualquer bloco de cor chapada */
+.textura {
+  position: relative;
+  isolation: isolate;
+}
+
+.textura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: var(--grao);
+  opacity: 0.12;
+}
+
+.textura--noite::after {
+  background-image: var(--grao-claro);
+  opacity: 0.05;
+}
+
+/* Faixa de tecelagem usada como borda/divisor */
+.faixa-kente {
+  display: block;
+  height: 28px;
+  background: var(--estampa-faixa) repeat-x left center / auto 100%;
+}
+
+/* Formas orgânicas */
+.bolha {
+  border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
+}
+
+.bolha-2 {
+  border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
+}
