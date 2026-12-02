@@ -1,0 +1,209 @@
+.palco-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--e-5);
+  align-items: start;
+  margin-top: var(--e-6);
+}
+
+/* ---------- Palco: cartão noturno ---------- */
+.palco {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border-radius: var(--raio-lg);
+  background: var(--noite);
+  color: var(--creme);
+  scroll-margin-top: var(--e-4);
+  overflow: hidden;
+}
+
+.palco__tela {
+  border-radius: var(--raio-md);
+  overflow: hidden;
+  background: #000;
+}
+
+.palco__tela video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.palco__legenda {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  padding: var(--e-2) var(--e-3) var(--e-3);
+}
+
+.palco__disco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--estampa-cera) center / 64px, var(--musica);
+  color: var(--noite);
+  box-shadow: inset 0 0 0 16px var(--musica);
+  animation: palco-girar 6s linear infinite;
+}
+
+.palco__agora {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--musica);
+}
+
+.palco__titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  line-height: 1.05;
+}
+
+.palco__artista {
+  color: rgba(255, 241, 199, 0.8);
+}
+
+@keyframes palco-girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Repertório: lista estilo playlist ---------- */
+.repertorio {
+  padding: var(--e-5);
+  border-radius: var(--raio-lg);
+  background: var(--papel);
+  box-shadow: var(--sombra-suave);
+}
+
+.repertorio__cabeca {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
+}
+
+.repertorio__titulo {
+  font-size: var(--fs-lg);
+}
+
+.repertorio__cabeca span {
+  padding: 4px 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--musica-claro);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.repertorio ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--e-2);
+}
+
+.faixa {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-4);
+  width: 100%;
+  min-height: 84px;
+  padding: var(--e-2);
+  border: 0;
+  border-radius: var(--raio-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transicao);
+}
+
+.faixa:hover {
+  background: var(--fundo);
+}
+
+.faixa[aria-pressed="true"] {
+  background: var(--musica-claro);
+}
+
+.faixa:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--raio-md);
+}
+
+.faixa__miniatura {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--noite);
+}
+
+.faixa__miniatura video {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.faixa__info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.faixa__nome {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  line-height: 1.1;
+}
+
+.faixa__artista {
+  font-size: var(--fs-sm);
+  color: var(--tinta-suave);
+}
+
+.faixa__play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--livro-claro);
+  color: var(--livro-texto);
+  transition: transform var(--transicao), background var(--transicao);
+}
+
+.faixa:hover .faixa__play {
+  transform: scale(1.1);
+}
+
+.faixa[aria-pressed="true"] .faixa__play {
+  background: var(--noite);
+  color: var(--musica);
+}
+
+@media (max-width: 900px) {
+  .palco-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .faixa {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: var(--e-3);
+  }
+
+  .repertorio {
+    padding: var(--e-4);
+  }
+}
